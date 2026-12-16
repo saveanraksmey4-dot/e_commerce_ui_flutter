@@ -1,14 +1,148 @@
+import 'package:e_commerce_ui/app/data/constant/colors.dart';
+import 'package:e_commerce_ui/app/data/mock/product_cart_data.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import '../../../data/model/product.dart';
 
 class CartView extends StatelessWidget {
   const CartView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Center(
-        child: Text("Cart Screen"),
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "My Cart (3)",
+                style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
+              ),
+              SizedBox(height: 20),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: ProductCartData.data.length,
+                itemBuilder: (context, index) {
+                  final Product product = ProductCartData.data[index];
+                  return Container(
+                    margin: EdgeInsets.symmetric(vertical: 10),
+                    // decoration: BoxDecoration(color: Colors.red),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Image.network(product.imageUrl[0], width: 100),
+                        SizedBox(width: 15),
+                        Expanded(
+                          flex: 2,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    product.productName,
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    onPressed: () {},
+                                    icon: Icon(Icons.delete_rounded),
+                                  ),
+                                ],
+                              ),
+                              Text(
+                                product.discount != null
+                                    ? "\$${product.price - (product.price * (product.discount! / 100))}"
+                                    : "\$${product.price.toStringAsFixed(2)}",
+                                style: TextStyle(
+                                  fontSize: 25,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                              Container(
+                                width: 150,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade100,
+                                  borderRadius: BorderRadius.circular(10)
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    TextButton(onPressed: (){}, child: Icon(Icons.remove)),
+                                    Text("1", style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 18
+                                    ),),
+                                    TextButton(onPressed: (){}, child: Icon(Icons.add)),
+                                  ],
+                                ),
+                              ),
+
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      decoration: InputDecoration(
+                          border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(20),
+                              borderSide: BorderSide.none
+                          ),
+                        fillColor: Colors.grey.shade200,
+                        filled: true,
+                        label: Text("Enter Promote Code"),
+                        prefixIcon: Icon(Icons.mail_rounded, color: Colors.grey,),
+
+                      ),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 10,
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.pink.shade100,
+                      borderRadius: BorderRadius.circular(20)
+                    ),
+                    child: TextButton(onPressed: (){},
+                        style: ButtonStyle(
+                          // backgroundColor: WidgetStatePropertyAll(kpink1),
+                          foregroundColor: WidgetStatePropertyAll(kpink1),
+                          padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 15))
+                        ),
+                        child: Text("Apply", style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 17
+                        ),)),
+                  )
+                ],
+              )
+            ],
+          ),
+        ),
       ),
     );
   }
