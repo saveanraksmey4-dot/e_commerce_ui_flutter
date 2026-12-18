@@ -73,21 +73,29 @@ class CartView extends StatelessWidget {
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   color: Colors.grey.shade100,
-                                  borderRadius: BorderRadius.circular(10)
+                                  borderRadius: BorderRadius.circular(10),
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    TextButton(onPressed: (){}, child: Icon(Icons.remove)),
-                                    Text("1", style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18
-                                    ),),
-                                    TextButton(onPressed: (){}, child: Icon(Icons.add)),
+                                    TextButton(
+                                      onPressed: () {},
+                                      child: Icon(Icons.remove),
+                                    ),
+                                    Text(
+                                      "1",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
+                                      ),
+                                    ),
+                                    TextButton(
+                                      onPressed: () {},
+                                      child: Icon(Icons.add),
+                                    ),
                                   ],
                                 ),
                               ),
-
                             ],
                           ),
                         ),
@@ -96,50 +104,117 @@ class CartView extends StatelessWidget {
                   );
                 },
               ),
-              SizedBox(
-                height: 20,
-              ),
+              SizedBox(height: 20),
               Row(
                 children: [
                   Expanded(
                     child: TextFormField(
                       decoration: InputDecoration(
-                          border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(20),
-                              borderSide: BorderSide.none
-                          ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          borderSide: BorderSide.none,
+                        ),
                         fillColor: Colors.grey.shade200,
                         filled: true,
                         label: Text("Enter Promote Code"),
-                        prefixIcon: Icon(Icons.mail_rounded, color: Colors.grey,),
-
+                        prefixIcon: Icon(
+                          Icons.mail_rounded,
+                          color: Colors.grey,
+                        ),
                       ),
                     ),
                   ),
-                  SizedBox(
-                    width: 10,
-                  ),
+                  SizedBox(width: 10),
                   Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: Colors.pink.shade100,
-                      borderRadius: BorderRadius.circular(20)
+                      borderRadius: BorderRadius.circular(20),
                     ),
-                    child: TextButton(onPressed: (){},
-                        style: ButtonStyle(
-                          // backgroundColor: WidgetStatePropertyAll(kpink1),
-                          foregroundColor: WidgetStatePropertyAll(kpink1),
-                          padding: WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 15))
+                    child: TextButton(
+                      onPressed: () {},
+                      style: ButtonStyle(
+                        // backgroundColor: WidgetStatePropertyAll(kpink1),
+                        foregroundColor: WidgetStatePropertyAll(kpink1),
+                        padding: WidgetStatePropertyAll(
+                          EdgeInsets.symmetric(vertical: 15),
                         ),
-                        child: Text("Apply", style: TextStyle(
+                      ),
+                      child: Text(
+                        "Apply",
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 17
-                        ),)),
-                  )
+                          fontSize: 17,
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
-              )
+              ),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Shipping",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.grey,
+                    ),
+                  ),
+                  Text(
+                    "Free",
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.grey,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    "Total",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 23,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    "\$${127.toStringAsFixed(2)}",
+                    style: TextStyle(
+                      color: Colors.black,
+                      fontSize: 25,
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+              Container(
+                width: Get.width,
+                padding: EdgeInsets.symmetric(vertical: 10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: kpink1,
+                ),
+                child: TextButton(
+                  onPressed: () {},
+                  child: Text(
+                    "Checkout",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
