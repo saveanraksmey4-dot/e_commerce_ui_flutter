@@ -1,4 +1,5 @@
 import 'package:e_commerce_ui/app/data/model/category.dart';
+import 'package:get/get.dart';
 
 class Product {
   final int id;
@@ -10,6 +11,7 @@ class Product {
   final num? discount;
   final List<num>? sizes;
   final Category category;
+  RxInt qty;
 
   Product({
     required this.id,
@@ -21,5 +23,6 @@ class Product {
     this.discount,
     this.sizes,
     required this.category,
-  });
+    int qty = 1
+  }) : qty = qty.obs;
 }

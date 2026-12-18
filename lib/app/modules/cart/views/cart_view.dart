@@ -1,12 +1,14 @@
 import 'package:e_commerce_ui/app/data/constant/colors.dart';
 import 'package:e_commerce_ui/app/data/mock/product_cart_data.dart';
+import 'package:e_commerce_ui/app/modules/cart/controllers/cart_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../data/model/product.dart';
 
 class CartView extends StatelessWidget {
-  const CartView({super.key});
+  CartView({super.key});
+  final CartController _controller = Get.put(CartController());
 
   @override
   Widget build(BuildContext context) {
@@ -59,15 +61,18 @@ class CartView extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              Text(
-                                product.discount != null
-                                    ? "\$${product.price - (product.price * (product.discount! / 100))}"
-                                    : "\$${product.price.toStringAsFixed(2)}",
-                                style: TextStyle(
-                                  fontSize: 25,
-                                  fontWeight: FontWeight.w900,
+                              Obx(
+                                () => Text(
+                                  product.discount != null
+                                      ? "\$${(product.price - (product.price * (product.discount! / 100))) * product.qty.value}"
+                                      : "\$${(product.price * product.qty.value).toStringAsFixed(2)}",
+                                  style: TextStyle(
+                                    fontSize: 25,
+                                    fontWeight: FontWeight.w900,
+                                  ),
                                 ),
                               ),
+
                               Container(
                                 width: 150,
                                 alignment: Alignment.center,
@@ -79,18 +84,24 @@ class CartView extends StatelessWidget {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     TextButton(
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        _controller.decreaseQtyProduct(product);
+                                      },
                                       child: Icon(Icons.remove),
                                     ),
-                                    Text(
-                                      "1",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
+                                    Obx(
+                                      () => Text(
+                                        product.qty.value.toString(),
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 18,
+                                        ),
                                       ),
                                     ),
                                     TextButton(
-                                      onPressed: () {},
+                                      onPressed: () {
+                                        _controller.increaseQtyProduct(product);
+                                      },
                                       child: Icon(Icons.add),
                                     ),
                                   ],
@@ -185,12 +196,14 @@ class CartView extends StatelessWidget {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  Text(
-                    "\$${127.toStringAsFixed(2)}",
-                    style: TextStyle(
-                      color: Colors.black,
-                      fontSize: 25,
-                      fontWeight: FontWeight.w900,
+                  Obx(
+                    () => Text(
+                      "\$${_controller.totalPrices.value.toStringAsFixed(2)}",
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 25,
+                        fontWeight: FontWeight.w900,
+                      ),
                     ),
                   ),
                 ],

@@ -32,6 +32,7 @@ class ProductData {
       sizes: null,
       category: Category(categoryName: "Electronic"),
       description: '',
+
     ),
     Product(
       id: 3,

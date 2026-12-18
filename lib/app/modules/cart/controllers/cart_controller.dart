@@ -1,23 +1,38 @@
+import 'package:e_commerce_ui/app/data/mock/product_cart_data.dart';
+import 'package:e_commerce_ui/app/data/model/product.dart';
 import 'package:get/get.dart';
 
 class CartController extends GetxController {
-  //TODO: Implement CartController
 
-  final count = 0.obs;
   @override
   void onInit() {
+    // TODO: implement onInit
+    totalPrice();
     super.onInit();
   }
 
-  @override
-  void onReady() {
-    super.onReady();
+  RxNum totalPrices = RxNum(0);
+  void increaseQtyProduct(Product product) {
+    product.qty.value++;
+    totalPrice();
   }
 
-  @override
-  void onClose() {
-    super.onClose();
+  void decreaseQtyProduct(Product product) {
+    if (product.qty.value <= 1) {
+      return;
+    }
+    product.qty.value--;
+    totalPrice();
   }
 
-  void increment() => count.value++;
+  void totalPrice() {
+    totalPrices.value = ProductCartData.data.fold(
+      0,
+      (previousValue, element) =>
+          previousValue +
+          (element.discount != null
+              ? (element.price - (element.price * (element.discount! / 100))) * element.qty.value
+              : element.price * element.qty.value),
+    );
+  }
 }
