@@ -1,8 +1,10 @@
+import 'package:e_commerce_ui/app/modules/profile/controllers/profile_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileView extends StatelessWidget {
-  const ProfileView({super.key});
+  ProfileView({super.key});
+  final ProfileController _controller = Get.find<ProfileController>();
 
   @override
   Widget build(BuildContext context) {
@@ -72,49 +74,92 @@ class ProfileView extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(
-                  height: 20,
+                SizedBox(height: 20),
+                listTileButton(
+                  icon: Icon(Icons.badge),
+                  title: "My Orders",
+                  trailingIcon: Icon(Icons.arrow_forward_ios),
                 ),
-                listTileButton(icon: Icon(Icons.badge), title: "My Orders", trailingIcon: Icon(Icons.arrow_forward_ios)),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.favorite_border),
+                  title: "Wishlist",
+                  trailingIcon: Icon(Icons.arrow_forward_ios),
                 ),
-                listTileButton(icon: Icon(Icons.favorite_border), title: "Wishlist", trailingIcon: Icon(Icons.arrow_forward_ios)),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.location_on),
+                  title: "Addresses",
+                  trailingIcon: Icon(Icons.arrow_forward_ios),
                 ),
-                listTileButton(icon: Icon(Icons.location_on), title: "Addresses", trailingIcon: Icon(Icons.arrow_forward_ios)),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.payment),
+                  title: "Payment Methods",
+                  trailingIcon: Icon(Icons.arrow_forward_ios),
                 ),
-                listTileButton(icon: Icon(Icons.payment), title: "Payment Methods", trailingIcon: Icon(Icons.arrow_forward_ios)),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.notifications),
+                  title: "Notifications",
+                  trailingIcon: Icon(Icons.arrow_forward_ios),
                 ),
-                listTileButton(icon: Icon(Icons.notifications), title: "Notifications", trailingIcon: Icon(Icons.arrow_forward_ios)),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.help_outline),
+                  title: "Help & Support",
+                  trailingIcon: Icon(Icons.arrow_forward_ios),
                 ),
-                listTileButton(icon: Icon(Icons.help_outline), title: "Help & Support", trailingIcon: Icon(Icons.arrow_forward_ios)),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.settings),
+                  title: "Settings",
+                  trailingIcon: Icon(Icons.arrow_forward_ios),
                 ),
-                listTileButton(icon: Icon(Icons.settings), title: "Settings", trailingIcon: Icon(Icons.arrow_forward_ios)),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.translate),
+                  title: "Translation",
+                  onTap: (){
+                    Get.dialog(AlertDialog(
+                      content: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: Get.width,
+                              child: TextButton(onPressed: (){}, child: Text("Khmer"))),
+                          Container(
+                            width: Get.width,
+                              child: TextButton(onPressed: (){}, child: Text("English")))
+                        ],
+                      ),
+                    ));
+                  }
                 ),
-                listTileButton(icon: Icon(Icons.translate), title: "Translation",),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                Obx(
+                  () => listTileButton(
+                    icon: Icon(
+                      _controller.isDark.value
+                          ? Icons.light_mode
+                          : Icons.dark_mode,
+                    ),
+                    title: _controller.isDark.value
+                        ? "Light Mode"
+                        : "Dark Mode",
+                    onTap: () async {
+                      await _controller.changeThemeMode();
+                    },
+                  ),
                 ),
-                listTileButton(icon: Icon(Icons.dark_mode), title: "Theme Mode",),
-                SizedBox(
-                  height: 5,
+                SizedBox(height: 5),
+                listTileButton(
+                  icon: Icon(Icons.logout),
+                  title: "Log Out",
+                  textColor: Colors.pink,
+                  iconColor: Colors.pink,
                 ),
-                listTileButton(icon: Icon(Icons.logout), title: "Log Out", textColor: Colors.pink, iconColor: Colors.pink),
-                SizedBox(
-                  height: 5,
-                ),
+                SizedBox(height: 5),
               ],
             ),
           ),
@@ -122,12 +167,19 @@ class ProfileView extends StatelessWidget {
       ),
     );
   }
-  Widget listTileButton({required Icon icon,required String title, Icon? trailingIcon, Color? iconColor, Color? textColor}){
+
+  Widget listTileButton({
+    required Icon icon,
+    required String title,
+    Icon? trailingIcon,
+    Color? iconColor,
+    Color? textColor,
+    GestureTapCallback? onTap,
+  }) {
     return ListTile(
+      onTap: onTap,
       leading: icon,
-      title: Text(title, style: TextStyle(
-          fontWeight: FontWeight.bold
-      ),),
+      title: Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
       trailing: trailingIcon,
       iconColor: iconColor,
       textColor: textColor,

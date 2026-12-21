@@ -56,6 +56,7 @@ class HomeController extends GetxController {
 
   void changeSelectedCategory(String category) {
     seletedCategory.value = category;
+    searchedProduct.value = List.from(filterProduct());
   }
 
   void searchProduct(String keyword) {
