@@ -89,6 +89,9 @@ class HomeView extends StatelessWidget {
               ),
               SizedBox(height: 10),
               TextFormField(
+                onChanged: (value) {
+                  _controller.searchProduct(value);
+                },
                 decoration: InputDecoration(
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
@@ -186,86 +189,102 @@ class HomeView extends StatelessWidget {
                 ],
               ),
               Obx(
-                () => GridView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    mainAxisExtent: 250,
-                    crossAxisCount: 2,
-                  ),
-                  itemCount: _controller.filterProduct().length,
-                  itemBuilder: (context, index) {
-                    final Product product = _controller.filterProduct()[index];
-                    return GestureDetector(
-                      onTap: (){
-                        Get.to(() => DetailsProductView(), arguments: {
-                          "product_name" : product.productName,
-                          "description" : product.description,
-                          "price" : product.price,
-                          "rating" : product.rating,
-                          "image_url" : product.imageUrl,
-                          "discount" : product.discount,
-                          "sizes" : product.sizes
-                        });
-                      },
-                      child: Card(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 15,
-                            vertical: 5,
+                () => _controller.searchedProduct.isEmpty
+                    ? Center(
+                        child: Text(
+                          _controller.message.value,
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
                           ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Flexible(
-                                child: Image.network(
-                                  product.imageUrl[0],
-                                  fit: BoxFit.cover,
+                        ),
+                      )
+                    : GridView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          mainAxisExtent: 250,
+                          crossAxisCount: 2,
+                        ),
+                        itemCount: _controller.searchedProduct.length,
+                        itemBuilder: (context, index) {
+                          final Product product =
+                              _controller.searchedProduct[index];
+                          return GestureDetector(
+                            onTap: () {
+                              Get.to(
+                                () => DetailsProductView(),
+                                arguments: {
+                                  "product_name": product.productName,
+                                  "description": product.description,
+                                  "price": product.price,
+                                  "rating": product.rating,
+                                  "image_url": product.imageUrl,
+                                  "discount": product.discount,
+                                  "sizes": product.sizes,
+                                },
+                              );
+                            },
+                            child: Card(
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 15,
+                                  vertical: 5,
                                 ),
-                              ),
-                              Flexible(
                                 child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      product.productName,
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
+                                    Flexible(
+                                      child: Image.network(
+                                        product.imageUrl[0],
+                                        fit: BoxFit.cover,
                                       ),
                                     ),
-                                    Text(
-                                      "\$${product.price.toStringAsFixed(2)}",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w900,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                    Row(
-                                      children: [
-                                        Icon(
-                                          Icons.star,
-                                          color: Colors.orangeAccent,
-                                        ),
-                                        Text(
-                                          product.rating.toString(),
-                                          style: TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
+                                    Flexible(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            product.productName,
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                          Text(
+                                            "\$${product.price.toStringAsFixed(2)}",
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w900,
+                                              fontSize: 18,
+                                            ),
+                                          ),
+                                          Row(
+                                            children: [
+                                              Icon(
+                                                Icons.star,
+                                                color: Colors.orangeAccent,
+                                              ),
+                                              Text(
+                                                product.rating.toString(),
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ),
                               ),
-                            ],
-                          ),
-                        ),
+                            ),
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
               ),
             ],
           ),

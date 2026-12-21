@@ -34,6 +34,14 @@ class HomeController extends GetxController {
   ];
 
   RxString seletedCategory = RxString("All");
+  RxList<Product> searchedProduct = RxList([]);
+  RxString message = RxString("");
+
+  @override
+  void onInit() {
+    searchedProduct.value = List.from(filterProduct());
+    super.onInit();
+  }
 
   List<Product> filterProduct() {
     if (seletedCategory.value == "All") {
@@ -48,5 +56,22 @@ class HomeController extends GetxController {
 
   void changeSelectedCategory(String category) {
     seletedCategory.value = category;
+  }
+
+  void searchProduct(String keyword) {
+    if (keyword.isEmpty) {
+      searchedProduct.value = List.from(filterProduct());
+    } else {
+      searchedProduct.value = filterProduct()
+          .where(
+            (element) => element.productName.toLowerCase().contains(
+              keyword.toLowerCase(),
+            ),
+          )
+          .toList();
+      if(searchedProduct.isEmpty){
+        message.value = "The Product name = $keyword is not found.";
+      }
+    }
   }
 }
