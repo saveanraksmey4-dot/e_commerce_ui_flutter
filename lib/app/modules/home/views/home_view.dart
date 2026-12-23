@@ -49,7 +49,7 @@ class HomeView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Good Morning",
+                        "good_morning".tr,
                         style: TextStyle(
                           color: Colors.grey[600],
                           fontWeight: FontWeight.w500,
@@ -163,7 +163,7 @@ class HomeView extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Featured Product",
+                    "feat_pro".tr,
                     style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
                   ),
                   TextButton(
@@ -176,7 +176,7 @@ class HomeView extends StatelessWidget {
                     child: Row(
                       children: [
                         Text(
-                          "See All",
+                          "see_all".tr,
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,

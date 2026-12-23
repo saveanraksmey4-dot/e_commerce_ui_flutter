@@ -1,11 +1,14 @@
 import 'package:e_commerce_ui/app/modules/profile/controllers/profile_controller.dart';
+import 'package:e_commerce_ui/app/translation/controller/translate_controller.dart';
+import 'package:e_commerce_ui/app/translation/language/code/language_code.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileView extends StatelessWidget {
   ProfileView({super.key});
   final ProfileController _controller = Get.find<ProfileController>();
-
+  final TranslateController _translateController =
+      Get.find<TranslateController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -120,21 +123,65 @@ class ProfileView extends StatelessWidget {
                 listTileButton(
                   icon: Icon(Icons.translate),
                   title: "Translation",
-                  onTap: (){
-                    Get.dialog(AlertDialog(
-                      content: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: Get.width,
-                              child: TextButton(onPressed: (){}, child: Text("Khmer"))),
-                          Container(
-                            width: Get.width,
-                              child: TextButton(onPressed: (){}, child: Text("English")))
-                        ],
+                  onTap: () {
+                    Get.dialog(
+                      AlertDialog(
+                        content: Obx(
+                          () => Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                  color:
+                                  _translateController.languageCode.value ==
+                                      LanguageCode.km.name
+                                      ? Colors.blue.shade900
+                                      : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(20)
+                                ),
+                                width: Get.width,
+                                child: TextButton(
+                                  onPressed: () {
+                                    _translateController.changeLanguage(
+                                      LanguageCode.km.name,
+                                    );
+                                    Get.back();
+                                  },
+                                  child: Text("Khmer", style: TextStyle(
+                                      color: _translateController.languageCode.value ==
+                                          LanguageCode.km.name ? Colors.white : Colors.black
+                                  ),),
+                                ),
+                              ),
+                              Container(
+                                decoration: BoxDecoration(
+                                  color:
+                                      _translateController.languageCode.value ==
+                                          LanguageCode.en.name
+                                      ? Colors.blue.shade900
+                                      : Colors.transparent,
+                                    borderRadius: BorderRadius.circular(20)
+                                ),
+                                width: Get.width,
+                                child: TextButton(
+                                  onPressed: () {
+                                    _translateController.changeLanguage(
+                                      LanguageCode.en.name,
+                                    );
+                                    Get.back();
+                                  },
+                                  child: Text("English", style: TextStyle(
+                                      color: _translateController.languageCode.value ==
+                                          LanguageCode.en.name ? Colors.white : Colors.black
+                                  ),),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ));
-                  }
+                    );
+                  },
                 ),
                 SizedBox(height: 5),
                 Obx(

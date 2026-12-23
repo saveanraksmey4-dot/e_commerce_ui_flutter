@@ -1,0 +1,1 @@
+const String translateKey = "translate_key";

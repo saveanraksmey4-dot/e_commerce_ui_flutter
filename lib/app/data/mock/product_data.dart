@@ -1,3 +1,5 @@
+import 'package:get/get.dart';
+
 import '../model/category.dart';
 import '../model/product.dart';
 
@@ -20,7 +22,7 @@ class ProductData {
     ),
     Product(
       id: 2,
-      productName: "Smart Watch",
+      productName: "smart_watch".tr,
       price: 199,
       rating: 4.8,
       imageUrl: [
