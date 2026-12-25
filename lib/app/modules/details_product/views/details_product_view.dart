@@ -54,8 +54,11 @@ class DetailsProductView extends StatelessWidget {
                   width: Get.width,
                   height: 200,
                   // color: Colors.red,
-                  child: Image.network(
-                    image[_controller.currentIndexImage.value],
+                  child: Hero(
+                    tag: product.id,
+                    child: Image.network(
+                      image[_controller.currentIndexImage.value],
+                    ),
                   ),
                 ),
               ),
@@ -144,7 +147,7 @@ class DetailsProductView extends StatelessWidget {
                 children: [
                   Text(
                     discount != null
-                        ? "\$${price - (price * (discount / 100))}"
+                        ? "\$${(price - (price * (discount / 100))).toStringAsFixed(2)}"
                         : "\$${price.toStringAsFixed(2)}",
                     style: TextStyle(
                       fontSize: 30,

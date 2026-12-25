@@ -224,6 +224,9 @@ class HomeView extends StatelessWidget {
                                   "sizes": product.sizes,
                                   "product" : product
                                 },
+                                transition: Transition.rightToLeftWithFade,
+                                duration: Duration(milliseconds: 800),
+                                curve: Curves.easeIn
                               );
                             },
                             child: Card(
@@ -237,9 +240,12 @@ class HomeView extends StatelessWidget {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Flexible(
-                                      child: Image.network(
-                                        product.imageUrl[0],
-                                        fit: BoxFit.cover,
+                                      child: Hero(
+                                        tag: product.id,
+                                        child: Image.network(
+                                          product.imageUrl[0],
+                                          fit: BoxFit.cover,
+                                        ),
                                       ),
                                     ),
                                     Flexible(
@@ -249,6 +255,8 @@ class HomeView extends StatelessWidget {
                                         children: [
                                           Text(
                                             product.productName,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
