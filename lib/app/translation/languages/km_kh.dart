@@ -4,6 +4,5 @@ class KmKh {
     "see_all" : "មើលទាំងអស់",
     "feat_pro" : "ផលិតផលពិសេស",
     "smart_watch" : "នាឡិកាឆ្លាតវៃ"
-
   };
 }

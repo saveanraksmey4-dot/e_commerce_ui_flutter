@@ -1,14 +1,41 @@
+import 'package:e_commerce_ui/app/data/constant/cart_key.dart';
 import 'package:e_commerce_ui/app/data/mock/product_cart_data.dart';
 import 'package:e_commerce_ui/app/data/model/product.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
 
 class CartController extends GetxController {
+  RxList<Product> products = RxList([]);
+  //store : int, double, boolean, Map, List
+  //retrieve : int, double, boolean, Map, List
+  final GetStorage _storage = GetStorage();
+  final String _key = cartKey;
 
   @override
   void onInit() {
     // TODO: implement onInit
     totalPrice();
     super.onInit();
+  }
+
+  void getProductFromStorage() {
+    final data = _storage.read(_key) ?? [];
+    ProductCartData.data.assignAll(
+      data.map((e) => Product.fromMap(Map<String, dynamic>.from(e))).toList(),
+    );
+    products.value = ProductCartData.data;
+  }
+
+  void addProductToCart(Product product) {
+    ProductCartData.data.add(product);
+    products.value = List.from(ProductCartData.data);
+    totalPrice();
+  }
+
+  void removeProductFromCart(Product product) {
+    ProductCartData.data.remove(product);
+    products.value = List.from(ProductCartData.data);
+    totalPrices();
   }
 
   RxNum totalPrices = RxNum(0);
@@ -31,7 +58,8 @@ class CartController extends GetxController {
       (previousValue, element) =>
           previousValue +
           (element.discount != null
-              ? (element.price - (element.price * (element.discount! / 100))) * element.qty.value
+              ? (element.price - (element.price * (element.discount! / 100))) *
+                    element.qty.value
               : element.price * element.qty.value),
     );
   }

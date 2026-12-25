@@ -1,4 +1,6 @@
 import 'package:e_commerce_ui/app/data/constant/colors.dart';
+import 'package:e_commerce_ui/app/data/model/product.dart';
+import 'package:e_commerce_ui/app/modules/cart/controllers/cart_controller.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -10,6 +12,7 @@ class DetailsProductView extends StatelessWidget {
   final DetailsProductController _controller = Get.put(
     DetailsProductController(),
   );
+  final CartController _cartController = Get.put(CartController());
   @override
   Widget build(BuildContext context) {
     final String productName = Get.arguments["product_name"];
@@ -19,6 +22,7 @@ class DetailsProductView extends StatelessWidget {
     final num rating = Get.arguments["rating"];
     final List<num>? sizes = Get.arguments["sizes"];
     final List<String> image = Get.arguments["image_url"];
+    final Product product = Get.arguments["product"];
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -148,170 +152,185 @@ class DetailsProductView extends StatelessWidget {
                       color: kpink1,
                     ),
                   ),
-                  discount != null ? Text(
-                    "\$${price.toStringAsFixed(2)}",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                      color: Colors.grey,
-                      decoration: TextDecoration.lineThrough,
-                    ),
-                  ) : SizedBox(),
-                  discount != null ? Container(
-                    decoration: BoxDecoration(
-                      color: kpink1,
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                    child: Text(
-                      "$discount %OFF",
-                      style: TextStyle(color: Colors.white, fontSize: 20),
-                    ),
-                  ) : SizedBox(),
-                ],
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              Text("Select Size", style: TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.bold
-              ),),
-              SizedBox(
-                height: 20,
-              ),
-              sizes != null ? SizedBox(
-                height: 65,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: sizes.length,
-                  itemBuilder: (context, index) {
-                    final num size = sizes[index]; 
-                    return GestureDetector(
-                      onTap: (){
-                        _controller.currentIndexSize.value = index;
-                      },
-                      child: Obx(
-                        () => Container(
-                          alignment: Alignment.center,
-                          height: 65,
-                          width: 65,
-                          margin: EdgeInsets.symmetric(
-                            horizontal: 10
+                  discount != null
+                      ? Text(
+                          "\$${price.toStringAsFixed(2)}",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                            color: Colors.grey,
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                        )
+                      : SizedBox(),
+                  discount != null
+                      ? Container(
+                          decoration: BoxDecoration(
+                            color: kpink1,
+                            borderRadius: BorderRadius.circular(15),
                           ),
                           padding: EdgeInsets.symmetric(
                             horizontal: 20,
-                            vertical: 20
+                            vertical: 5,
                           ),
-                          decoration: BoxDecoration(
-                            color: _controller.currentIndexSize.value == index ? kpink1 : Colors.grey[300],
-                            borderRadius: BorderRadius.circular(15)
+                          child: Text(
+                            "$discount %OFF",
+                            style: TextStyle(color: Colors.white, fontSize: 20),
                           ),
-                          child: Text(size.toString(), style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                            color: _controller.currentIndexSize.value == index ? Colors.white : Colors.black
-                          ),),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ) : SizedBox(),
-              SizedBox(
-                height: 20,
+                        )
+                      : SizedBox(),
+                ],
               ),
+              SizedBox(height: 20),
+              Text(
+                "Select Size",
+                style: TextStyle(fontSize: 25, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 20),
+              sizes != null
+                  ? SizedBox(
+                      height: 65,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: sizes.length,
+                        itemBuilder: (context, index) {
+                          final num size = sizes[index];
+                          return GestureDetector(
+                            onTap: () {
+                              _controller.currentIndexSize.value = index;
+                            },
+                            child: Obx(
+                              () => Container(
+                                alignment: Alignment.center,
+                                height: 65,
+                                width: 65,
+                                margin: EdgeInsets.symmetric(horizontal: 10),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                  vertical: 20,
+                                ),
+                                decoration: BoxDecoration(
+                                  color:
+                                      _controller.currentIndexSize.value ==
+                                          index
+                                      ? kpink1
+                                      : Colors.grey[300],
+                                  borderRadius: BorderRadius.circular(15),
+                                ),
+                                child: Text(
+                                  size.toString(),
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 18,
+                                    color:
+                                        _controller.currentIndexSize.value ==
+                                            index
+                                        ? Colors.white
+                                        : Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    )
+                  : SizedBox(),
+              SizedBox(height: 20),
 
-              Container(
-                padding: EdgeInsets.symmetric(
-                  vertical: 10
-                ),
-                decoration: BoxDecoration(
-                  // color: Colors.pinkAccent,
-                  borderRadius: BorderRadius.circular(20),
-                  gradient: LinearGradient(
-                    colors: [
-                      kpink1,
-                      kpink2
-                    ]
-                  )
-                ),
-                child: TextButton(onPressed: (){},
+              Obx(
+                () => Container(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  decoration: BoxDecoration(
+                    color:
+                        _cartController.products.any(
+                          (element) => element.id == product.id,
+                        )
+                        ? Colors.grey
+                        : null,
+                    borderRadius: BorderRadius.circular(20),
+                    gradient:
+                        _cartController.products.any(
+                          (element) => element.id == product.id,
+                        )
+                        ? null
+                        : LinearGradient(colors: [kpink1, kpink2]),
+                  ),
+                  child: TextButton(
+                    onPressed:
+                        _cartController.products.any(
+                          (element) => element.id == product.id,
+                        )
+                        ? null
+                        : () {
+                            _cartController.addProductToCart(product);
+                          },
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.shopping_cart_outlined, color: Colors.white, size: 25,),
-                    SizedBox(
-                      width: 20,
+                      children: [
+                        Icon(
+                          Icons.shopping_cart_outlined,
+                          color: Colors.white,
+                          size: 25,
+                        ),
+                        SizedBox(width: 20),
+                        Text(
+                          "Add to Cart",
+                          style: TextStyle(
+                            fontSize: 20,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
                     ),
-                    Text("Add to Cart", style: TextStyle(
-                      fontSize: 20,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold
-                    ),),
-                  ],
-                )),
+                  ),
+                ),
               ),
-              SizedBox(
-                height: 20,
-              ),
+              SizedBox(height: 20),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 15,
-                      vertical: 20
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 15, vertical: 20),
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
-                      borderRadius: BorderRadius.circular(10)
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.car_crash_rounded, ),
-                        SizedBox(
-                          width: 20,
-                        ),
+                        Icon(Icons.car_crash_rounded),
+                        SizedBox(width: 20),
                         Column(
                           children: [
                             Text("Free Shipping"),
-                            Text(
-                              "Orders Over \$50"
-                            )
+                            Text("Orders Over \$50"),
                           ],
-                        )
+                        ),
                       ],
                     ),
                   ),
                   Container(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 20
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
                     decoration: BoxDecoration(
-                        color: Colors.grey[200],
-                        borderRadius: BorderRadius.circular(10)
+                      color: Colors.grey[200],
+                      borderRadius: BorderRadius.circular(10),
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.car_crash_rounded, ),
-                        SizedBox(
-                          width: 20,
-                        ),
+                        Icon(Icons.car_crash_rounded),
+                        SizedBox(width: 20),
                         Column(
                           children: [
                             Text("Free Shipping"),
-                            Text(
-                                "Orders Over \$50"
-                            )
+                            Text("Orders Over \$50"),
                           ],
-                        )
+                        ),
                       ],
                     ),
-                  )
+                  ),
                 ],
-              )
+              ),
             ],
           ),
         ),

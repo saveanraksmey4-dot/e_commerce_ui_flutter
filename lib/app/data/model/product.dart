@@ -23,6 +23,35 @@ class Product {
     this.discount,
     this.sizes,
     required this.category,
-    int qty = 1
+    int qty = 1,
   }) : qty = qty.obs;
+
+  // List<dynamic>
+  //constructor for retrieve data
+  factory Product.fromMap(Map<String, dynamic> map) => Product(
+    id: map["id"],
+    productName: map["productName"],
+    description: map["description"],
+    price: map["price"],
+    rating: map["rating"],
+    imageUrl: List<String>.from(map["imageUrl"]),
+    category: map["category"],
+    qty: map["qty"],
+    discount: map["discount"],
+    sizes: List<num>.from(map["sizes"]),
+  );
+
+  //method for store data
+  Map<String, dynamic> toMap() => {
+    "id": id,
+    "productName": productName,
+    "description": description,
+    "price": price,
+    "rating": rating,
+    "imageUrl": imageUrl,
+    "category": category,
+    "qty": qty.value,
+    "discount": discount,
+    "sizes": sizes,
+  };
 }

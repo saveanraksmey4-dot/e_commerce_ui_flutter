@@ -9,27 +9,42 @@ class HomeController extends GetxController {
     Category(
       categoryName: "All",
       imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCw_6wMMihrG1b376AR1kpOVxit6CH38nHJg&s",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCw_6wMMihrG1b376AR1kpOVxit6CH38nHJg&s",
     ),
     Category(
       categoryName: "Fashion",
       imageUrl:
-          "https://m.media-amazon.com/images/I/814oatSvPpL._AC_SR192,263_.jpg",
+      "https://m.media-amazon.com/images/I/814oatSvPpL._AC_SR192,263_.jpg",
     ),
     Category(
       categoryName: "Electronic",
       imageUrl:
-          "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSktAxu2KZuLf7dnaYLg-rtufV77k9PDUmi0IQX-sD_ex4IN-G1",
+      "https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp",
     ),
     Category(
       categoryName: "Beauty",
       imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQldtds4LAtJeJbtXr1m0JlhMXn5xHkvRhhCA&s",
+      "https://cdn.dummyjson.com/product-images/beauty/red-lipstick/thumbnail.webp",
     ),
     Category(
       categoryName: "Home&Living",
       imageUrl:
-          "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQFASy3CbPljAqoscTJIoHjhxqU2EtJWa1j7WlazQ4FoDB-bFno",
+      "https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/thumbnail.webp",
+    ),
+    Category(
+      categoryName: "Groceries",
+      imageUrl:
+      "https://cdn.dummyjson.com/product-images/groceries/apple/thumbnail.webp",
+    ),
+    Category(
+      categoryName: "Sports",
+      imageUrl:
+      "https://cdn.dummyjson.com/product-images/sports-accessories/golf-ball/thumbnail.webp",
+    ),
+    Category(
+      categoryName: "Kitchen",
+      imageUrl:
+      "https://cdn.dummyjson.com/product-images/kitchen-accessories/bamboo-spatula/thumbnail.webp",
     ),
   ];
 

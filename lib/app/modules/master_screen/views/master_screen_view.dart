@@ -1,11 +1,14 @@
 import 'package:e_commerce_ui/app/data/constant/colors.dart';
+import 'package:e_commerce_ui/app/modules/cart/controllers/cart_controller.dart';
 import 'package:e_commerce_ui/app/modules/master_screen/controllers/master_screen_controller.dart';
 import 'package:flutter/material.dart' hide Badge;
 import 'package:get/get.dart';
 import 'package:badges/badges.dart';
+
 class MasterScreenView extends StatelessWidget {
   MasterScreenView({super.key});
   final MasterScreenController _controller = Get.put(MasterScreenController());
+  final CartController _cartController = Get.put(CartController());
 
   @override
   Widget build(BuildContext context) {
@@ -33,18 +36,25 @@ class MasterScreenView extends StatelessWidget {
               label: "Category",
             ),
             NavigationDestination(
-              icon: Badge(
-                badgeContent: Text("3", style: TextStyle(
-                  color: Colors.white
-                ),),
-                badgeStyle: BadgeStyle(
-                  badgeColor: Colors.pinkAccent,
-                ),
-                child: Icon(
-                  Icons.shopping_cart,
-                  color: _controller.currentIndex.value == 2
-                      ? kpink1
-                      : Colors.grey,
+              icon: Obx(
+                () => Badge(
+                  badgeContent: _cartController.products.isEmpty
+                      ? null
+                      : Text(
+                          _cartController.products.length.toString(),
+                          style: TextStyle(color: Colors.white),
+                        ),
+                  badgeStyle: BadgeStyle(
+                    badgeColor: _cartController.products.isEmpty
+                        ? Colors.transparent
+                        : Colors.pinkAccent,
+                  ),
+                  child: Icon(
+                    Icons.shopping_cart,
+                    color: _controller.currentIndex.value == 2
+                        ? kpink1
+                        : Colors.grey,
+                  ),
                 ),
               ),
               label: "Cart",

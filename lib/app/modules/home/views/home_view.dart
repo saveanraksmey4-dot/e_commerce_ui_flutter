@@ -222,6 +222,7 @@ class HomeView extends StatelessWidget {
                                   "image_url": product.imageUrl,
                                   "discount": product.discount,
                                   "sizes": product.sizes,
+                                  "product" : product
                                 },
                               );
                             },

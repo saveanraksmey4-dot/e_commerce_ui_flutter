@@ -24,96 +24,100 @@ class CartView extends StatelessWidget {
                 style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
               ),
               SizedBox(height: 20),
-              ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: ProductCartData.data.length,
-                itemBuilder: (context, index) {
-                  final Product product = ProductCartData.data[index];
-                  return Container(
-                    margin: EdgeInsets.symmetric(vertical: 10),
-                    // decoration: BoxDecoration(color: Colors.red),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Image.network(product.imageUrl[0], width: 100),
-                        SizedBox(width: 15),
-                        Expanded(
-                          flex: 2,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    product.productName,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 18,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                  IconButton(
-                                    onPressed: () {},
-                                    icon: Icon(Icons.delete_rounded),
-                                  ),
-                                ],
-                              ),
-                              Obx(
-                                () => Text(
-                                  product.discount != null
-                                      ? "\$${(product.price - (product.price * (product.discount! / 100))) * product.qty.value}"
-                                      : "\$${(product.price * product.qty.value).toStringAsFixed(2)}",
-                                  style: TextStyle(
-                                    fontSize: 25,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                              ),
-
-                              Container(
-                                width: 150,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.shade100,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
+              Obx(
+                () => ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: _controller.products.length,
+                  itemBuilder: (context, index) {
+                    final Product product = _controller.products[index];
+                    return Container(
+                      margin: EdgeInsets.symmetric(vertical: 10),
+                      // decoration: BoxDecoration(color: Colors.red),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Image.network(product.imageUrl[0], width: 100),
+                          SizedBox(width: 15),
+                          Expanded(
+                            flex: 2,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    TextButton(
-                                      onPressed: () {
-                                        _controller.decreaseQtyProduct(product);
-                                      },
-                                      child: Icon(Icons.remove),
-                                    ),
-                                    Obx(
-                                      () => Text(
-                                        product.qty.value.toString(),
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18,
-                                        ),
+                                    Text(
+                                      product.productName,
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 18,
+                                        overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
-                                    TextButton(
+                                    IconButton(
                                       onPressed: () {
-                                        _controller.increaseQtyProduct(product);
+                                        _controller.removeProductFromCart(product);
                                       },
-                                      child: Icon(Icons.add),
+                                      icon: Icon(Icons.delete_rounded),
                                     ),
                                   ],
                                 ),
-                              ),
-                            ],
+                                Obx(
+                                  () => Text(
+                                    product.discount != null
+                                        ? "\$${(product.price - (product.price * (product.discount! / 100))) * product.qty.value}"
+                                        : "\$${(product.price * product.qty.value).toStringAsFixed(2)}",
+                                    style: TextStyle(
+                                      fontSize: 25,
+                                      fontWeight: FontWeight.w900,
+                                    ),
+                                  ),
+                                ),
+
+                                Container(
+                                  width: 150,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey.shade100,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      TextButton(
+                                        onPressed: () {
+                                          _controller.decreaseQtyProduct(product);
+                                        },
+                                        child: Icon(Icons.remove),
+                                      ),
+                                      Obx(
+                                        () => Text(
+                                          product.qty.value.toString(),
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 18,
+                                          ),
+                                        ),
+                                      ),
+                                      TextButton(
+                                        onPressed: () {
+                                          _controller.increaseQtyProduct(product);
+                                        },
+                                        child: Icon(Icons.add),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
               SizedBox(height: 20),
               Row(
