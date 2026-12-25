@@ -35,10 +35,10 @@ class Product {
     price: map["price"],
     rating: map["rating"],
     imageUrl: List<String>.from(map["imageUrl"]),
-    category: map["category"],
+    category: Category.fromMap(Map<String, dynamic>.from(map["category"])),
     qty: map["qty"],
     discount: map["discount"],
-    sizes: List<num>.from(map["sizes"]),
+    sizes: map["sizes"] != null ? List<num>.from(map["sizes"]) : null,
   );
 
   //method for store data
@@ -49,7 +49,7 @@ class Product {
     "price": price,
     "rating": rating,
     "imageUrl": imageUrl,
-    "category": category,
+    "category": category.toMap(),
     "qty": qty.value,
     "discount": discount,
     "sizes": sizes,

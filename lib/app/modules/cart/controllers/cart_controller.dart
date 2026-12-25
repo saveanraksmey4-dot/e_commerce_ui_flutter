@@ -14,28 +14,40 @@ class CartController extends GetxController {
   @override
   void onInit() {
     // TODO: implement onInit
-    totalPrice();
+    getProductFromStorage();
     super.onInit();
   }
 
   void getProductFromStorage() {
-    final data = _storage.read(_key) ?? [];
+    final List<dynamic> data = _storage.read(_key) ?? [];
     ProductCartData.data.assignAll(
       data.map((e) => Product.fromMap(Map<String, dynamic>.from(e))).toList(),
     );
     products.value = ProductCartData.data;
+    totalPrice();
+  }
+
+  Future<void> writeProductToStorage() async {
+    await _storage.write(
+      _key,
+      ProductCartData.data.map((e) => e.toMap()).toList(),
+    );
   }
 
   void addProductToCart(Product product) {
     ProductCartData.data.add(product);
     products.value = List.from(ProductCartData.data);
     totalPrice();
+    writeProductToStorage();
   }
 
   void removeProductFromCart(Product product) {
     ProductCartData.data.remove(product);
     products.value = List.from(ProductCartData.data);
-    totalPrices();
+    //When add //key : [{id : 1, name : "A"}, {id : 21, name : "B"}]
+    //When delete //key : [{id : 1, name : "A"}]
+    writeProductToStorage();
+    totalPrice();
   }
 
   RxNum totalPrices = RxNum(0);

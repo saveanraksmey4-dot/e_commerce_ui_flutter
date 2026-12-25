@@ -47,20 +47,24 @@ class CartView extends StatelessWidget {
                                 Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
+                                  mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Text(
-                                      product.productName,
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
+                                    Flexible(
+                                      child: Text(
+                                        product.productName,
                                         overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 18,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                       ),
                                     ),
                                     IconButton(
                                       onPressed: () {
                                         _controller.removeProductFromCart(product);
                                       },
-                                      icon: Icon(Icons.delete_rounded),
+                                      icon: Icon(Icons.delete_rounded, size: 20,),
                                     ),
                                   ],
                                 ),
@@ -85,6 +89,7 @@ class CartView extends StatelessWidget {
                                   ),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
                                       TextButton(
                                         onPressed: () {
